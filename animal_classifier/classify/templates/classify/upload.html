@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+    <meta charset="UTF-8">
+    <title>Animal Classifier (Efficientnet_v2_s)</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 30px; }
+        .container { max-width: 600px; margin: 0 auto; }
+        .card { border: 1px solid #ddd; padding: 20px; border-radius: 8px; }
+        img { max-width: 100%; margin-top: 15px; border-radius: 8px; }
+        ul { list-style: none; padding-left: 0; }
+        li { margin-bottom: 5px; }
+        .prob { color: #555; }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h2>Image Classifier Efficientnet_v2_s</h2>
+    <p>Hər hansı bir  şəkli yüklə – model ImageNet siniflərinə görə onu təxmin etməyə çalışacaq.</p>
+
+    <div class="card">
+        <form method="POST" enctype="multipart/form-data">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <button type="submit">Təxmin et</button>
+        </form>
+
+        {% if image_url %}
+            <h3>Nəticə</h3>
+            <img src="{{ image_url }}" alt="Uploaded image">
+        {% endif %}
+
+        {% if results %}
+            <h4>Top 5 sinif:</h4>
+            <ul>
+                {% for label, prob in results %}
+                    <li>
+                        <strong>{{ label }}</strong>
+                        class="prob"> — {{ prob|floatformat:2 }}%</span>
+                    </li>
+                {% endfor %}
+            </ul>
+        {% endif %}
+    </div>
+</div>
+</body>
+</html>
+
+
